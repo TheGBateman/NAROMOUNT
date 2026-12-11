@@ -1741,6 +1741,13 @@ button {
   }
 }
 
+/* Grids with four cards keep a balanced 2x2 layout on wide screens */
+@media (min-width: 1100px) {
+  .capability-grid--four {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .capability-card {
   border: 1px solid var(--color-black);
   background-color: var(--color-white);
