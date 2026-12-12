@@ -517,6 +517,16 @@ button {
   }
 }
 
+/* Between 1200 and 1365px keep the menu compact so the logo is not squeezed */
+@media (min-width: 1200px) and (max-width: 1365px) {
+  .nav-desktop {
+    gap: 1.25rem;
+  }
+  .nav-link {
+    font-size: 0.78rem;
+  }
+}
+
 /* ==========================================================================
    Hero Section
    ========================================================================== */
