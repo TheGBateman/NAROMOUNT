@@ -2015,19 +2015,11 @@ button {
   margin: -1.75rem -1.5rem 0.25rem;
   border-bottom: 1px solid var(--color-black);
 }
-.photo[data-ilustrativa]::after {
-  content: attr(data-ilustrativa);
-  position: absolute;
-  left: 0.5rem;
-  bottom: 0.5rem;
-  padding: 0.2rem 0.45rem;
-  background: rgba(0, 0, 0, 0.72);
-  color: #fff;
-  font-family: var(--font-display);
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.footer-img-note {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.65rem;
+  opacity: 0.55;
 }
 .process-step-icon {
   display: block;
@@ -2077,4 +2069,91 @@ button {
   mask: url("/assets/brand/naromount-symbol.svg") no-repeat center / contain;
   opacity: 0.1;
   pointer-events: none;
+}
+
+/* ==========================================================================
+   Motion: living background and scroll reveal (light, CSS + tiny JS)
+   - Watermark "N" drifts slowly and moves with scroll (parallax via --sy).
+   - Faint assembly-plan grid that pans slowly in the heroes.
+   - Hero photo slow zoom. Sections fade in as they enter the screen.
+   Everything is disabled with prefers-reduced-motion.
+   ========================================================================== */
+.hero-section::before,
+.service-hero::before {
+  translate: 0 calc(var(--sy, 0px) * -0.25);
+  animation: nm-drift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.final-cta-section::before {
+  animation: nm-breathe 9s ease-in-out infinite alternate;
+}
+.hero-section::after,
+.service-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(11, 11, 11, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 11, 11, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse at 75% 60%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 75% 60%, #000 0%, transparent 70%);
+  animation: nm-grid 40s linear infinite;
+  pointer-events: none;
+}
+.hero-media-wrapper,
+.service-hero-media {
+  overflow: hidden;
+}
+.hero-image,
+.service-hero-img {
+  animation: nm-zoom 24s ease-in-out infinite alternate;
+  transform-origin: 60% 50%;
+}
+.service-hero-img {
+  filter: grayscale(100%) contrast(110%);
+}
+@keyframes nm-drift {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+  50%  { transform: translate(-28px, -18px) rotate(-2deg) scale(1.04); }
+  100% { transform: translate(-56px, 8px) rotate(1.5deg) scale(1.02); }
+}
+@keyframes nm-breathe {
+  from { opacity: 0.07; transform: translate(-50%, -50%) scale(0.96); }
+  to   { opacity: 0.14; transform: translate(-50%, -50%) scale(1.04); }
+}
+@keyframes nm-grid {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 48px 48px, 48px 48px; }
+}
+@keyframes nm-zoom {
+  from { transform: scale(1); }
+  to   { transform: scale(1.07); }
+}
+.js-motion .nm-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--nm-delay, 0ms);
+}
+.js-motion .nm-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-section::before,
+  .service-hero::before,
+  .final-cta-section::before,
+  .hero-section::after,
+  .service-hero::after,
+  .hero-image,
+  .service-hero-img {
+    animation: none;
+    translate: none;
+  }
+  .js-motion .nm-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

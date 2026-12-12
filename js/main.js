@@ -444,3 +444,61 @@
   });
 
 })();
+
+/* ==========================================================================
+   Motion: scroll reveal + watermark parallax (respects reduced motion)
+   ========================================================================== */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var root = document.documentElement;
+  var heroes = document.querySelectorAll('.hero-section, .service-hero');
+
+  // Parallax: expose scroll offset to CSS as --sy on each hero
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var y = Math.min(window.scrollY || 0, 1200);
+      heroes.forEach(function (h) { h.style.setProperty('--sy', y + 'px'); });
+      ticking = false;
+    });
+  }
+  if (heroes.length) window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Reveal: elements below the hero fade in when they enter the viewport
+  var selector = [
+    'main section h2',
+    '.capability-card', '.photo', '.sectors-media-feature',
+    '[class*="-card"]', '[class*="-step"]', '[class*="-item"]'
+  ].join(',');
+  var candidates = Array.prototype.filter.call(document.querySelectorAll(selector), function (el) {
+    if (el.closest('.hero-section, .service-hero, .site-header, .site-footer, form, details, nav')) return false;
+    return true;
+  });
+  // Only animate the outermost matching element (no nested double animation)
+  var set = new Set(candidates);
+  var items = candidates.filter(function (el) {
+    var p = el.parentElement;
+    while (p) { if (set.has(p)) return false; p = p.parentElement; }
+    return true;
+  });
+  if (!items.length) return;
+
+  items.forEach(function (el) {
+    el.classList.add('nm-reveal');
+    var siblings = Array.prototype.filter.call(el.parentElement.children, function (c) { return set.has(c); });
+    var i = siblings.indexOf(el);
+    if (i > 0) el.style.setProperty('--nm-delay', Math.min(i, 4) * 90 + 'ms');
+  });
+  root.classList.add('js-motion');
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  items.forEach(function (el) { io.observe(el); });
+})();
