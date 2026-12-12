@@ -1173,8 +1173,13 @@ button {
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 3rem;
+}
+
+/* Let grid children shrink below their content width on small screens */
+.contact-grid > * {
+  min-width: 0;
 }
 
 @media (min-width: 992px) {
@@ -1268,8 +1273,27 @@ button {
 
 .form-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
+}
+
+/* Keep spacing between paired fields when they stack on mobile */
+.form-grid-2col {
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* Long submit labels wrap instead of being cut off */
+.request-form-card .btn {
+  white-space: normal;
+  text-align: center;
+}
+
+/* Long select options must not widen the form on small screens */
+.form-grid > *,
+.form-grid-2col > *,
+.form-group {
+  min-width: 0;
 }
 
 @media (min-width: 640px) {
@@ -1749,6 +1773,13 @@ button {
 @media (min-width: 1100px) {
   .capability-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Grids with four cards keep a balanced 2x2 layout on wide screens */
+@media (min-width: 1100px) {
+  .capability-grid--four {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
