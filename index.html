@@ -528,59 +528,111 @@
           <div class="request-form-card">
             <div class="form-header">
               <h3 class="form-title" data-i18n="form.title">Project Request Form</h3>
-              <p class="form-subtext" data-i18n="form.subtext">Provide your project requirements. Submitting generates an email draft directly to gero@naromount.com.</p>
+              <p class="form-subtext">Tell us about your project and we will reply by email. Fields marked * are required.</p>
             </div>
 
-            <form id="teamRequestForm" novalidate>
+            <form id="teamRequestForm" class="b2b-form" novalidate data-lang="en">
               <div class="form-grid">
-                
-                <div class="form-group">
-                  <label for="req-name" class="form-label" data-i18n="form.name">Your Name / Company</label>
-                  <input type="text" id="req-name" name="name" class="form-input" placeholder="e.g. Maria Gonzalez / Brand Corp" data-i18n-placeholder="form.namePlaceholder" required>
+
+                <div class="form-grid-2col">
+                  <div class="form-group">
+                    <label for="req-name" class="form-label">Full name *</label>
+                    <input type="text" id="req-name" name="nombre" class="form-input" autocomplete="name" maxlength="120" required aria-describedby="req-name-error">
+                    <span class="field-error" id="req-name-error" aria-live="polite"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="req-company" class="form-label">Company *</label>
+                    <input type="text" id="req-company" name="empresa" class="form-input" autocomplete="organization" maxlength="120" required aria-describedby="req-company-error">
+                    <span class="field-error" id="req-company-error" aria-live="polite"></span>
+                  </div>
                 </div>
 
                 <div class="form-grid-2col">
                   <div class="form-group">
-                    <label for="req-email" class="form-label" data-i18n="form.email">Email Address</label>
-                    <input type="email" id="req-email" name="email" class="form-input" placeholder="name@company.com" data-i18n-placeholder="form.emailPlaceholder" required>
+                    <label for="req-email" class="form-label">Business email *</label>
+                    <input type="email" id="req-email" name="email" class="form-input" autocomplete="email" maxlength="160" required aria-describedby="req-email-error">
+                    <span class="field-error" id="req-email-error" aria-live="polite"></span>
                   </div>
                   <div class="form-group">
-                    <label for="req-phone" class="form-label" data-i18n="form.phone">Phone Number</label>
-                    <input type="tel" id="req-phone" name="phone" class="form-input" placeholder="e.g. +34 ..." data-i18n-placeholder="form.phonePlaceholder">
+                    <label for="req-type" class="form-label">Company type *</label>
+                    <select id="req-type" name="tipo_empresa" class="form-select" required aria-describedby="req-type-error">
+                      <option value="" selected disabled>Select an option</option>
+                      <option value="Fixture manufacturer">Fixture manufacturer</option>
+                      <option value="Retail brand or franchise">Retail brand or franchise</option>
+                      <option value="Agency or shopfitter">Agency or shopfitter</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    <span class="field-error" id="req-type-error" aria-live="polite"></span>
+                  </div>
+                </div>
+
+                <div class="form-grid-2col">
+                  <div class="form-group">
+                    <label for="req-service" class="form-label">Service required *</label>
+                    <select id="req-service" name="servicio" class="form-select" required aria-describedby="req-service-error">
+                      <option value="" selected disabled>Select an option</option>
+                      <option value="Retail fixture installation">Retail fixture installation</option>
+                      <option value="Store openings and rollouts">Store openings and rollouts</option>
+                      <option value="Commercial furniture installation">Commercial furniture installation</option>
+                      <option value="Exhibition stand assembly">Exhibition stand assembly</option>
+                      <option value="Event crew">Event crew</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    <span class="field-error" id="req-service-error" aria-live="polite"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="req-location" class="form-label">Project country and city *</label>
+                    <input type="text" id="req-location" name="ubicacion" class="form-input" placeholder="e.g. Spain — Madrid and Barcelona" maxlength="200" required aria-describedby="req-location-error">
+                    <span class="field-error" id="req-location-error" aria-live="polite"></span>
+                  </div>
+                </div>
+
+                <div class="form-grid-2col">
+                  <div class="form-group">
+                    <label for="req-units" class="form-label">Number of locations</label>
+                    <input type="number" id="req-units" name="ubicaciones" class="form-input" placeholder="e.g. 3" min="1" max="999" step="1" inputmode="numeric" aria-describedby="req-units-error">
+                    <span class="field-error" id="req-units-error" aria-live="polite"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="req-date" class="form-label">Date or work window</label>
+                    <input type="text" id="req-date" name="fecha" class="form-input" placeholder="e.g. week of 15 March, night work" maxlength="120">
                   </div>
                 </div>
 
                 <div class="form-group">
-                  <label for="req-service" class="form-label" data-i18n="form.service">Required Crew / Service</label>
-                  <select id="req-service" name="service" class="form-select" required>
-                    <option value="" disabled selected data-i18n="form.optSelect">Select crew type...</option>
-                    <option value="INSTALLATION CREW" data-i18n="form.optS1">INSTALLATION CREW — Assembly · dismantling · installation</option>
-                    <option value="EVENT CREW" data-i18n="form.optS2">EVENT CREW — Operational staff · production · support</option>
-                    <option value="LOGISTICS CREW" data-i18n="form.optS3">LOGISTICS CREW — Loading · unloading · preparation · movement</option>
-                    <option value="PROJECT CREW" data-i18n="form.optS4">PROJECT CREW — Teams adapted to each project</option>
-                    <option value="ROLLOUT CREW" data-i18n="form.optS5">ROLLOUT CREW — Multi-location implementation</option>
-                    <option value="OTHER" data-i18n="form.optOther">Other operational requirement (describe in scope below)</option>
-                  </select>
+                  <label for="req-message" class="form-label">Project description *</label>
+                  <textarea id="req-message" name="descripcion" class="form-textarea" placeholder="What needs installing, fixture type, working hours, who supplies the goods..." minlength="20" maxlength="3000" required aria-describedby="req-message-error"></textarea>
+                  <span class="field-error" id="req-message-error" aria-live="polite"></span>
                 </div>
 
-                <div class="form-group">
-                  <label for="req-location" class="form-label" data-i18n="form.location">Location &amp; Schedule (Where &amp; When)</label>
-                  <input type="text" id="req-location" name="location" class="form-input" placeholder="e.g. Fira Barcelona, Oct 14–18" data-i18n-placeholder="form.locationPlaceholder" required>
+                <details class="form-optional">
+                  <summary>Add a link to drawings or photos (optional)</summary>
+                  <div class="form-group">
+                    <label for="req-link" class="form-label">Link to drawings or photos</label>
+                    <input type="url" id="req-link" name="enlace_planos" class="form-input" placeholder="https://..." maxlength="500" aria-describedby="req-link-help req-link-error">
+                    <span class="form-help" id="req-link-help">Paste a Drive, Dropbox, WeTransfer or similar link.</span>
+                    <span class="field-error" id="req-link-error" aria-live="polite"></span>
+                  </div>
+                </details>
+
+                <div class="form-hp" aria-hidden="true">
+                  <label for="req-gotcha">Do not fill in this field</label>
+                  <input type="text" id="req-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
                 </div>
 
-                <div class="form-group">
-                  <label for="req-message" class="form-label" data-i18n="form.message">Project Scope &amp; Notes</label>
-                  <textarea id="req-message" name="message" class="form-textarea" placeholder="Describe the scope, team size needed, venue, or specific requirements..." data-i18n-placeholder="form.messagePlaceholder"></textarea>
+                <div class="form-consent">
+                  <input type="checkbox" id="req-privacy" name="privacidad_aceptada" value="si" required aria-describedby="req-privacy-error">
+                  <label for="req-privacy">I have read the <a href="#info-privacy">basic data protection information</a> *</label>
                 </div>
+                <span class="field-error" id="req-privacy-error" aria-live="polite"></span>
 
-                <button type="submit" class="btn btn-accent" style="width: 100%; margin-top: 0.5rem;" data-i18n="form.submit">
-                  Submit Request to gero@naromount.com
-                </button>
+                <p class="form-privacy-info" id="info-privacy"><strong>Data protection.</strong> Controller: NAROMOUNT. Purpose: to answer your request and, where relevant, prepare a quote. Legal basis: pre-contractual steps at your request. Form provider: Formspree, Inc. (USA). We do not share your data with third parties unless required by law. You can exercise your rights of access, rectification, erasure, objection, restriction and portability by writing to <a href="mailto:hello@naromount.com">hello@naromount.com</a>.</p>
+
+                <button type="submit" class="btn btn-accent form-submit-btn">Send request</button>
 
               </div>
 
-              <!-- Feedback / Email Client Notice Container -->
-              <div id="formFeedback" class="form-feedback" role="alert"></div>
+              <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
             </form>
           </div>
 

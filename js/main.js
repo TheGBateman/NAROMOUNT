@@ -342,83 +342,174 @@
     });
   }
 
-  // --- Real Mailto Request Form Controller ---
+  // --- B2B Request Form (Formspree) ---
+  // Para activar el envío por Formspree, pega aquí el ID del formulario
+  // (la parte final de https://formspree.io/f/XXXXXXXX). Mientras esté vacío,
+  // el formulario sigue funcionando como hasta ahora: abre el correo del usuario
+  // con los datos dirigidos a gero@naromount.com.
+  const FORMSPREE_FORM_ID = ''; // <-- PEGAR AQUÍ EL ID DE FORMSPREE
+
+  const formText = {
+    es: {
+      required: 'Este campo es obligatorio.',
+      email: 'Introduce un email válido (ej. nombre@empresa.com).',
+      select: 'Selecciona una opción.',
+      minlength: 'Describe el proyecto con al menos 20 caracteres.',
+      number: 'Indica un número entre 1 y 999.',
+      url: 'Introduce un enlace completo que empiece por https://',
+      privacy: 'Debes aceptar la información de protección de datos para enviar la solicitud.',
+      summary: 'Revisa los campos marcados en rojo.',
+      sending: 'Enviando…',
+      okTitle: 'Solicitud enviada',
+      okText: 'Gracias. Hemos recibido tu solicitud y te responderemos por email.',
+      errTitle: 'No se ha podido enviar',
+      errText: 'Ha ocurrido un error. Inténtalo de nuevo o escríbenos a gero@naromount.com.',
+      mailTitle: 'Se ha abierto tu programa de correo',
+      mailText: 'Si no se ha abierto, escríbenos directamente a gero@naromount.com.',
+      reopen: 'Volver a abrir el correo',
+      labels: ['Nombre', 'Empresa', 'Email', 'Tipo de empresa', 'Servicio', 'País y ciudad', 'Nº de ubicaciones', 'Fecha o ventana', 'Enlace a planos', 'Descripción'],
+      subject: 'Solicitud de presupuesto NAROMOUNT'
+    },
+    en: {
+      required: 'This field is required.',
+      email: 'Enter a valid email (e.g. name@company.com).',
+      select: 'Select an option.',
+      minlength: 'Describe the project in at least 20 characters.',
+      number: 'Enter a number between 1 and 999.',
+      url: 'Enter a full link starting with https://',
+      privacy: 'Please accept the data protection information to send your request.',
+      summary: 'Please check the fields marked in red.',
+      sending: 'Sending…',
+      okTitle: 'Request sent',
+      okText: 'Thank you. We have received your request and will reply by email.',
+      errTitle: 'Your request could not be sent',
+      errText: 'Something went wrong. Please try again or email gero@naromount.com.',
+      mailTitle: 'Your email app has opened',
+      mailText: 'If it did not open, please email gero@naromount.com directly.',
+      reopen: 'Open the email again',
+      labels: ['Name', 'Company', 'Email', 'Company type', 'Service', 'Country and city', 'Locations', 'Date or window', 'Drawings link', 'Description'],
+      subject: 'NAROMOUNT quote request'
+    }
+  };
+
   function initRequestForm() {
     const form = document.getElementById('teamRequestForm');
     const feedback = document.getElementById('formFeedback');
     if (!form || !feedback) return;
+    const t = formText[form.getAttribute('data-lang') === 'en' ? 'en' : 'es'];
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const submitLabel = submitBtn ? submitBtn.textContent : '';
 
-    // Clear feedback when user edits fields
-    form.querySelectorAll('input, select, textarea').forEach(field => {
+    function fieldMessage(field) {
+      const v = field.validity;
+      if (field.type === 'checkbox') return v.valueMissing ? t.privacy : '';
+      if (v.valueMissing) return field.tagName === 'SELECT' ? t.select : t.required;
+      if (v.typeMismatch && field.type === 'email') return t.email;
+      if (v.typeMismatch && field.type === 'url') return t.url;
+      if (v.tooShort) return t.minlength;
+      if (v.rangeUnderflow || v.rangeOverflow || v.stepMismatch || v.badInput) return t.number;
+      return field.validationMessage || '';
+    }
+
+    function showFieldError(field) {
+      const box = document.getElementById(field.id + '-error');
+      const msg = field.checkValidity() ? '' : fieldMessage(field);
+      if (box) box.textContent = msg;
+      field.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      return !msg;
+    }
+
+    function showFeedback(kind, title, text, extraHtml) {
+      feedback.className = 'form-feedback is-visible is-' + kind;
+      feedback.innerHTML = '';
+      const strong = document.createElement('strong');
+      strong.className = 'feedback-title-strong';
+      strong.textContent = title;
+      const p = document.createElement('p');
+      p.className = 'feedback-text-p';
+      p.textContent = text;
+      feedback.appendChild(strong);
+      feedback.appendChild(p);
+      if (extraHtml) feedback.appendChild(extraHtml);
+    }
+
+    const fields = form.querySelectorAll('input:not([name="_gotcha"]), select, textarea');
+    fields.forEach(field => {
+      field.addEventListener('blur', function () { if (field.value || field.type === 'checkbox') showFieldError(field); });
       field.addEventListener('input', function () {
-        if (feedback.classList.contains('is-visible')) {
-          feedback.classList.remove('is-visible');
-        }
+        if (field.getAttribute('aria-invalid') === 'true') showFieldError(field);
+        if (feedback.classList.contains('is-error')) feedback.classList.remove('is-visible');
       });
+      field.addEventListener('change', function () { if (field.getAttribute('aria-invalid') === 'true') showFieldError(field); });
     });
 
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
+    function collect() {
+      const get = id => (document.getElementById(id)?.value || '').trim();
+      return [get('req-name'), get('req-company'), get('req-email'), get('req-type'), get('req-service'),
+        get('req-location'), get('req-units'), get('req-date'), get('req-link'), get('req-message')];
+    }
 
-      // Check standard validity
-      if (!form.checkValidity()) {
-        form.reportValidity();
+    function mailtoFallback() {
+      const values = collect();
+      const lines = values.slice(0, 9).map((v, i) => `${t.labels[i]}: ${v || '-'}`);
+      lines.push('', `${t.labels[9]}:`, values[9]);
+      const subject = encodeURIComponent(`${t.subject} — ${values[1] || values[0]}`);
+      const url = `mailto:gero@naromount.com?subject=${subject}&body=${encodeURIComponent(lines.join('\n'))}`;
+      window.location.href = url;
+      const a = document.createElement('a');
+      a.href = url;
+      a.className = 'btn btn-accent btn-sm';
+      a.style.color = '#fff';
+      a.textContent = t.reopen;
+      showFeedback('info', t.mailTitle, t.mailText, a);
+    }
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      // Honeypot: bots fill hidden fields; silently stop.
+      const hp = form.querySelector('input[name="_gotcha"]');
+      if (hp && hp.value) return;
+
+      let firstInvalid = null;
+      fields.forEach(field => { if (!showFieldError(field) && !firstInvalid) firstInvalid = field; });
+      if (firstInvalid) {
+        const details = firstInvalid.closest('details');
+        if (details) details.open = true;
+        showFeedback('error', t.summary, '');
+        firstInvalid.focus();
         return;
       }
 
-      // Collect data
-      const name = (document.getElementById('req-name')?.value || '').trim();
-      const email = (document.getElementById('req-email')?.value || '').trim();
-      const phone = (document.getElementById('req-phone')?.value || '').trim();
-      const service = (document.getElementById('req-service')?.value || '').trim();
-      const location = (document.getElementById('req-location')?.value || '').trim();
-      const message = (document.getElementById('req-message')?.value || '').trim();
+      if (!FORMSPREE_FORM_ID) { mailtoFallback(); return; }
 
-      // Construct mailto parameters according to active page language
-      const isEs = currentLang === 'es';
-      const subject = encodeURIComponent(isEs ? `Solicitud de Equipo NAROMOUNT: ${service} — ${name}` : `NAROMOUNT Team Request: ${service} — ${name}`);
-      const bodyLines = isEs ? [
-        `NAROMOUNT — SOLICITUD DE PROYECTO`,
-        `========================================`,
-        `CLIENTE / EMPRESA: ${name}`,
-        `CORREO ELECTRÓNICO: ${email}`,
-        `TELÉFONO: ${phone || 'No especificado'}`,
-        `EQUIPO / SERVICIO REQUERIDO: ${service}`,
-        `LUGAR Y FECHAS: ${location}`,
-        `========================================`,
-        `DETALLES DEL PROYECTO Y ALCANCE:`,
-        message || 'Sin notas adicionales de alcance.'
-      ] : [
-        `NAROMOUNT — PROJECT REQUEST`,
-        `========================================`,
-        `CLIENT / COMPANY: ${name}`,
-        `EMAIL: ${email}`,
-        `PHONE: ${phone || 'Not specified'}`,
-        `SERVICE REQUIRED: ${service}`,
-        `LOCATION & SCHEDULE: ${location}`,
-        `========================================`,
-        `PROJECT SCOPE & NOTES:`,
-        message || 'No additional scope notes provided.'
-      ];
-      const body = encodeURIComponent(bodyLines.join('\n'));
-      const mailtoUrl = `mailto:gero@naromount.com?subject=${subject}&body=${body}`;
-
-      // Open email client
-      window.location.href = mailtoUrl;
-
-      // Render visible confirmation & fallback card
-      feedback.classList.add('is-visible');
-      feedback.innerHTML = `
-        <strong class="feedback-title-strong" style="display:block; font-size: 1.05rem; margin-bottom: 0.35rem;">${i18nData[currentLang]["form.feedbackTitle"]}</strong>
-        <p class="feedback-text-p" style="margin: 0.35rem 0 1.25rem; font-size: 0.9rem; line-height: 1.5; color: var(--color-grey-200);">${i18nData[currentLang]["form.feedbackText"]}</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
-          <a href="${mailtoUrl}" class="btn btn-accent btn-sm" style="color: #fff;">${isEs ? 'Reabrir correo con los datos' : 'Re-open pre-filled email'}</a>
-          <a href="mailto:hello@naromount.com" class="btn btn-secondary-light btn-sm">${isEs ? 'Escribir a hello@naromount.com' : 'Write to hello@naromount.com'}</a>
-        </div>
-      `;
-
-      // Scroll smoothly to feedback alert
-      feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = t.sending; }
+      try {
+        const data = new FormData(form);
+        data.append('pagina', window.location.pathname);
+        data.append('_subject', `${t.subject} — ${(data.get('empresa') || '').toString()}`);
+        const res = await fetch('https://formspree.io/f/' + encodeURIComponent(FORMSPREE_FORM_ID), {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          form.reset();
+          fields.forEach(f => f.setAttribute('aria-invalid', 'false'));
+          showFeedback('success', t.okTitle, t.okText);
+        } else {
+          let detail = '';
+          try {
+            const json = await res.json();
+            if (json && Array.isArray(json.errors)) detail = json.errors.map(x => x.message).filter(Boolean).join(' ');
+          } catch (err) { /* ignore */ }
+          showFeedback('error', t.errTitle, detail ? `${detail} ${t.errText}` : t.errText);
+        }
+      } catch (err) {
+        showFeedback('error', t.errTitle, t.errText);
+      } finally {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitLabel; }
+        feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     });
   }
 

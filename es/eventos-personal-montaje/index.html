@@ -555,57 +555,111 @@
           <div class="request-form-card">
             <div class="form-header">
               <h3 class="form-title">Petición de Equipo para Evento</h3>
-              <p class="form-subtext">Facilítanos los datos de tu producción. Al enviar se abrirá tu gestor de correo dirigido a gero@naromount.com con la solicitud estructurada.</p>
+              <p class="form-subtext">Cuéntanos tu proyecto y te responderemos por email. Los campos marcados con * son obligatorios.</p>
             </div>
 
-            <form id="teamRequestForm" novalidate>
+            <form id="teamRequestForm" class="b2b-form" novalidate data-lang="es">
               <div class="form-grid">
 
-                <div class="form-group">
-                  <label for="req-name" class="form-label">Nombre / Productora / Agencia</label>
-                  <input type="text" id="req-name" name="name" class="form-input" placeholder="ej. Daniel Martínez / Live Events Agency" required>
+                <div class="form-grid-2col">
+                  <div class="form-group">
+                    <label for="req-name" class="form-label">Nombre y apellidos *</label>
+                    <input type="text" id="req-name" name="nombre" class="form-input" autocomplete="name" maxlength="120" required aria-describedby="req-name-error">
+                    <span class="field-error" id="req-name-error" aria-live="polite"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="req-company" class="form-label">Empresa *</label>
+                    <input type="text" id="req-company" name="empresa" class="form-input" autocomplete="organization" maxlength="120" required aria-describedby="req-company-error">
+                    <span class="field-error" id="req-company-error" aria-live="polite"></span>
+                  </div>
                 </div>
 
                 <div class="form-grid-2col">
                   <div class="form-group">
-                    <label for="req-email" class="form-label">Correo Electrónico</label>
-                    <input type="email" id="req-email" name="email" class="form-input" placeholder="nombre@agencia.com" required>
+                    <label for="req-email" class="form-label">Email de empresa *</label>
+                    <input type="email" id="req-email" name="email" class="form-input" autocomplete="email" maxlength="160" required aria-describedby="req-email-error">
+                    <span class="field-error" id="req-email-error" aria-live="polite"></span>
                   </div>
                   <div class="form-group">
-                    <label for="req-phone" class="form-label">Teléfono de Contacto</label>
-                    <input type="tel" id="req-phone" name="phone" class="form-input" placeholder="ej. +34 600 ...">
+                    <label for="req-type" class="form-label">Tipo de empresa *</label>
+                    <select id="req-type" name="tipo_empresa" class="form-select" required aria-describedby="req-type-error">
+                      <option value="" selected disabled>Selecciona una opción</option>
+                      <option value="Fabricante de mobiliario comercial">Fabricante de mobiliario comercial</option>
+                      <option value="Marca o franquicia">Marca o franquicia</option>
+                      <option value="Agencia o shopfitter">Agencia o shopfitter</option>
+                      <option value="Otro">Otro</option>
+                    </select>
+                    <span class="field-error" id="req-type-error" aria-live="polite"></span>
+                  </div>
+                </div>
+
+                <div class="form-grid-2col">
+                  <div class="form-group">
+                    <label for="req-service" class="form-label">Servicio solicitado *</label>
+                    <select id="req-service" name="servicio" class="form-select" required aria-describedby="req-service-error">
+                      <option value="" disabled>Selecciona una opción</option>
+                      <option value="Montaje de mobiliario comercial">Montaje de mobiliario comercial</option>
+                      <option value="Instalación para fabricantes">Instalación para fabricantes</option>
+                      <option value="Aperturas y rollouts de tiendas">Aperturas y rollouts de tiendas</option>
+                      <option value="Montaje de stands y ferias">Montaje de stands y ferias</option>
+                      <option value="Personal para eventos" selected>Personal para eventos</option>
+                      <option value="Otro">Otro</option>
+                    </select>
+                    <span class="field-error" id="req-service-error" aria-live="polite"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="req-location" class="form-label">País y ciudad del proyecto *</label>
+                    <input type="text" id="req-location" name="ubicacion" class="form-input" placeholder="ej. España — Barcelona y Valencia" maxlength="200" required aria-describedby="req-location-error">
+                    <span class="field-error" id="req-location-error" aria-live="polite"></span>
+                  </div>
+                </div>
+
+                <div class="form-grid-2col">
+                  <div class="form-group">
+                    <label for="req-units" class="form-label">Nº de ubicaciones</label>
+                    <input type="number" id="req-units" name="ubicaciones" class="form-input" placeholder="ej. 3" min="1" max="999" step="1" inputmode="numeric" aria-describedby="req-units-error">
+                    <span class="field-error" id="req-units-error" aria-live="polite"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="req-date" class="form-label">Fecha o ventana de trabajo</label>
+                    <input type="text" id="req-date" name="fecha" class="form-input" placeholder="ej. semana del 15 de marzo, de noche" maxlength="120">
                   </div>
                 </div>
 
                 <div class="form-group">
-                  <label for="req-service" class="form-label">Servicio Solicitado</label>
-                  <select id="req-service" name="service" class="form-select" required>
-                    <option value="Personal y Montaje de Eventos" selected>Equipos y Personal para Eventos</option>
-                    <option value="EVENT CREW">EVENT CREW — Personal operativo · producción · apoyo</option>
-                    <option value="LOGISTICS CREW">LOGISTICS CREW — Carga · descarga · preparación · movimiento</option>
-                    <option value="INSTALLATION CREW">INSTALLATION CREW — Montaje · desmontaje · instalación técnica</option>
-                    <option value="PROJECT CREW">PROJECT CREW — Equipos adaptados a cada proyecto</option>
-                  </select>
+                  <label for="req-message" class="form-label">Descripción del proyecto *</label>
+                  <textarea id="req-message" name="descripcion" class="form-textarea" placeholder="Qué hay que montar, tipo de mobiliario, horarios, quién suministra el material..." minlength="20" maxlength="3000" required aria-describedby="req-message-error"></textarea>
+                  <span class="field-error" id="req-message-error" aria-live="polite"></span>
                 </div>
 
-                <div class="form-group">
-                  <label for="req-location" class="form-label">Recinto y Horarios (Dónde y Cuándo)</label>
-                  <input type="text" id="req-location" name="location" class="form-input" placeholder="ej. Hotel W Barcelona, montaje 22:00h a 04:00h" required>
+                <details class="form-optional">
+                  <summary>Añadir enlace a planos o fotografías (opcional)</summary>
+                  <div class="form-group">
+                    <label for="req-link" class="form-label">Enlace a planos o fotografías</label>
+                    <input type="url" id="req-link" name="enlace_planos" class="form-input" placeholder="https://..." maxlength="500" aria-describedby="req-link-help req-link-error">
+                    <span class="form-help" id="req-link-help">Pega un enlace de Drive, Dropbox, WeTransfer o similar.</span>
+                    <span class="field-error" id="req-link-error" aria-live="polite"></span>
+                  </div>
+                </details>
+
+                <div class="form-hp" aria-hidden="true">
+                  <label for="req-gotcha">No rellenes este campo</label>
+                  <input type="text" id="req-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
                 </div>
 
-                <div class="form-group">
-                  <label for="req-message" class="form-label">Detalles del Evento y Tareas</label>
-                  <textarea id="req-message" name="message" class="form-textarea" placeholder="Indica tipo de evento, número de operarios requeridos, turnos, si se requiere carga/descarga pesada, montaje de tarimas, etc..."></textarea>
+                <div class="form-consent">
+                  <input type="checkbox" id="req-privacy" name="privacidad_aceptada" value="si" required aria-describedby="req-privacy-error">
+                  <label for="req-privacy">He leído la <a href="#info-privacidad">información básica sobre protección de datos</a> *</label>
                 </div>
+                <span class="field-error" id="req-privacy-error" aria-live="polite"></span>
 
-                <button type="submit" class="btn btn-accent" style="width: 100%; margin-top: 0.5rem;">
-                  Enviar Solicitud a gero@naromount.com
-                </button>
+                <p class="form-privacy-info" id="info-privacidad"><strong>Protección de datos.</strong> Responsable: NAROMOUNT. Finalidad: responder a tu solicitud y, si procede, preparar un presupuesto. Base legal: medidas precontractuales a petición tuya. Proveedor del formulario: Formspree, Inc. (EE. UU.). No cedemos tus datos a terceros salvo obligación legal. Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <a href="mailto:hello@naromount.com">hello@naromount.com</a>.</p>
+
+                <button type="submit" class="btn btn-accent form-submit-btn">Enviar solicitud</button>
 
               </div>
 
-              <!-- Feedback / Email Client Notice Container -->
-              <div id="formFeedback" class="form-feedback" role="alert"></div>
+              <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
             </form>
           </div>
 

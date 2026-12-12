@@ -1949,3 +1949,130 @@ button {
     text-align: center;
   }
 }
+
+/* ==========================================================================
+   B2B request form (Formspree)
+   ========================================================================== */
+.contact-grid > * {
+  min-width: 0;
+}
+
+.b2b-form .form-group,
+.b2b-form .form-grid-2col > * {
+  min-width: 0;
+}
+
+.b2b-form .form-grid-2col {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.b2b-form .form-input[aria-invalid="true"],
+.b2b-form .form-select[aria-invalid="true"],
+.b2b-form .form-textarea[aria-invalid="true"] {
+  border-color: #c62828;
+}
+
+.field-error {
+  display: block;
+  min-height: 0;
+  font-size: 0.8rem;
+  color: #c62828;
+  line-height: 1.35;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.form-help {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-grey-600, #666);
+}
+
+.form-optional {
+  border: 1px dashed var(--color-grey-300, #ccc);
+  padding: 0.75rem 1rem;
+}
+
+.form-optional summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.form-optional[open] summary {
+  margin-bottom: 0.75rem;
+}
+
+.form-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-consent {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.form-consent input {
+  margin-top: 0.2rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+  accent-color: var(--color-accent);
+}
+
+.form-privacy-info {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-grey-600, #666);
+  margin: 0;
+}
+
+.form-privacy-info a,
+.form-consent a {
+  text-decoration: underline;
+}
+
+.form-submit-btn {
+  width: 100%;
+  margin-top: 0.25rem;
+  white-space: normal;
+}
+
+.form-submit-btn[disabled] {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.form-feedback.is-success {
+  border-left-color: #2e7d32;
+}
+
+.form-feedback.is-error {
+  border-left-color: #c62828;
+}
+
+.form-feedback .feedback-title-strong {
+  display: block;
+  font-size: 1.02rem;
+  margin-bottom: 0.3rem;
+}
+
+.form-feedback .feedback-text-p {
+  margin: 0.3rem 0 0.9rem;
+  font-size: 0.9rem;
+  color: var(--color-grey-200, #ddd);
+}
+
+.form-feedback .feedback-text-p:empty {
+  display: none;
+}
