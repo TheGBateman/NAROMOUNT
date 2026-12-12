@@ -338,7 +338,7 @@ button {
 .nav-desktop {
   display: none;
   align-items: center;
-  gap: 2.25rem;
+  gap: 1.75rem;
 }
 
 .nav-link {
@@ -349,6 +349,7 @@ button {
   text-transform: uppercase;
   color: var(--color-grey-900);
   padding: 0.5rem 0;
+  white-space: nowrap;
   position: relative;
   transition: color var(--transition-fast);
 }
@@ -504,7 +505,7 @@ button {
   gap: 1rem;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1200px) {
   .nav-desktop {
     display: flex;
   }
@@ -513,6 +514,16 @@ button {
   }
   .mobile-nav-drawer {
     display: none !important;
+  }
+}
+
+/* Between 1200 and 1365px keep the menu compact so the logo is not squeezed */
+@media (min-width: 1200px) and (max-width: 1365px) {
+  .nav-desktop {
+    gap: 1.25rem;
+  }
+  .nav-link {
+    font-size: 0.78rem;
   }
 }
 

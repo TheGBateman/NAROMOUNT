@@ -60,7 +60,7 @@
       "why.card2.title": "One Contact",
       "why.card2.desc": "One point of contact to coordinate work on-site.",
       "why.card3.title": "Execution Capacity",
-      "why.card3.desc": "Proven capacity in assembly, dismantling and technical installation.",
+      "why.card3.desc": "Capacity for assembly, dismantling and technical installation.",
       "why.card4.title": "Crew Reinforcement",
       "why.card4.desc": "Operational support when existing client teams require extra capacity.",
       "why.card5.title": "Advance Coordination",
