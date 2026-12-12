@@ -338,7 +338,7 @@ button {
 .nav-desktop {
   display: none;
   align-items: center;
-  gap: 2.25rem;
+  gap: 1.75rem;
 }
 
 .nav-link {
@@ -349,6 +349,7 @@ button {
   text-transform: uppercase;
   color: var(--color-grey-900);
   padding: 0.5rem 0;
+  white-space: nowrap;
   position: relative;
   transition: color var(--transition-fast);
 }
@@ -504,7 +505,7 @@ button {
   gap: 1rem;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1200px) {
   .nav-desktop {
     display: flex;
   }
