@@ -209,7 +209,7 @@
 
       "why.scope.baseTitle": "Base Operativa",
       "why.scope.baseText": "Barcelona · España",
-      "why.scope.baseDesc": "Mesa de coordinación en Barcelona para programación de equipos de montaje, logística y despliegue.",
+      "why.scope.baseDesc": "Coordinamos desde Barcelona la planificación de equipos de montaje, la logística y los desplazamientos.",
       "why.scope.reachTitle": "Alcance Geográfico",
       "why.scope.reachText": "Barcelona · España · Europa",
       "why.scope.reachDesc": "Despliegue operativo de equipos en Cataluña, toda España y principales recintos feriales y centros comerciales de Europa. Coordinación directa desde Barcelona sin costes fijos en destino.",
@@ -226,7 +226,7 @@
       "contact.cardBookingDesc": "Contacto directo para petición de equipos, dimensionamiento y programación.",
       "contact.cardBookingAction": "Pedir un Equipo → gero@naromount.com",
 
-      "contact.cardGeneralBadge": "Mesa de Operaciones",
+      "contact.cardGeneralBadge": "Consultas y coordinación",
       "contact.cardGeneralDesc": "Consultas generales, administración y coordinación operativa.",
       "contact.cardGeneralAction": "Contactar Mesa → hello@naromount.com",
 
@@ -234,7 +234,7 @@
       "contact.specBaseVal": "Barcelona · España",
       "contact.specScopeLabel": "Alcance de Desplazamiento",
       "contact.specScopeVal": "Barcelona · España · Europa (según proyecto, logística y presupuesto)",
-      "contact.notice": "Mesa de coordinación directa para equipos profesionales de montaje, eventos y logística.",
+      "contact.notice": "Coordinación directa de equipos profesionales de montaje, eventos y logística.",
 
       "form.title": "Formulario de Solicitud de Equipo",
       "form.subtext": "Indícanos los requerimientos de tu proyecto. Al enviar se abrirá tu cliente de correo dirigido a gero@naromount.com.",
