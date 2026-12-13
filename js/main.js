@@ -11,7 +11,7 @@
 // nunca en pruebas locales. Search Console no se ve afectado.
 (function () {
   'use strict';
-  var CF_WEB_ANALYTICS_TOKEN = ''; // <-- PEGAR AQUÍ EL TOKEN DE CLOUDFLARE
+  var CF_WEB_ANALYTICS_TOKEN = '784c74d99c7f478488e0e258e6c65552'; // token público de Cloudflare Web Analytics
   var host = window.location.hostname;
   if (!CF_WEB_ANALYTICS_TOKEN || (host !== 'naromount.com' && host !== 'www.naromount.com')) return;
   var s = document.createElement('script');
