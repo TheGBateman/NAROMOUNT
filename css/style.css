@@ -53,7 +53,7 @@
 }
 
 html {
-  font-size: 16px;
+  font-size: 17px; /* 13/12/2026: a bit larger overall (was 16px) */
   scroll-behavior: smooth;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -2156,4 +2156,70 @@ button {
     transform: none;
     transition: none;
   }
+}
+
+/* ==========================================================================
+   Page texture (13/12/2026): warm paper base with fine grain and a faint
+   assembly-plan grid across the whole page, the brand "N" as a watermark in
+   alternating sections, and a soft orange glow behind the hero photo.
+   ========================================================================== */
+:root {
+  --nm-paper: #f6f4f0;
+  --nm-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --nm-grid: linear-gradient(to right, rgba(11, 11, 11, 0.04) 1px, transparent 1px),
+             linear-gradient(to bottom, rgba(11, 11, 11, 0.04) 1px, transparent 1px);
+}
+body {
+  background-color: var(--nm-paper);
+  background-image: var(--nm-grain), var(--nm-grid);
+  background-size: 240px 240px, 48px 48px, 48px 48px;
+}
+.hero-section,
+.service-hero,
+.sectors-section,
+.contact-section,
+.faq-section,
+.service-content-section {
+  background-color: transparent;
+}
+.services-section,
+.why-section,
+.breadcrumbs,
+.service-content-section.bg-alt {
+  background-color: rgba(11, 11, 11, 0.03);
+}
+/* Heroes: own grain + glow, the animated grid on top replaces the static one */
+.hero-section,
+.service-hero {
+  background-color: var(--nm-paper);
+  background-image:
+    var(--nm-grain),
+    radial-gradient(ellipse 55% 70% at 85% 40%, rgba(255, 90, 0, 0.12), transparent 70%);
+  background-size: 240px 240px, auto;
+}
+/* Brand "N" watermark in content sections, alternating sides */
+main > section:not(.hero-section):not(.service-hero):not(.final-cta-section) {
+  position: relative;
+  overflow: hidden;
+}
+main > section:not(.hero-section):not(.service-hero):not(.final-cta-section) > .container {
+  position: relative;
+  z-index: 1;
+}
+main > section:not(.hero-section):not(.service-hero):not(.final-cta-section)::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -90px;
+  width: min(460px, 70vw);
+  aspect-ratio: 180 / 165;
+  transform: translateY(-50%) rotate(-4deg);
+  background: url("/assets/brand/naromount-symbol.svg") no-repeat center / contain;
+  opacity: 0.035;
+  pointer-events: none;
+}
+main > section:not(.hero-section):not(.service-hero):not(.final-cta-section):nth-of-type(even)::before {
+  right: auto;
+  left: -110px;
+  transform: translateY(-50%) rotate(4deg);
 }
