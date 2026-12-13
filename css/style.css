@@ -2052,7 +2052,7 @@ button {
   bottom: -80px;
   width: min(620px, 80vw);
   aspect-ratio: 120 / 108;
-  background: url("/assets/brand/naromount-symbol.svg") no-repeat center / contain;
+  background: url("/assets/brand/naromount-symbol.svg?v=20261213b") no-repeat center / contain;
   opacity: 0.05;
   pointer-events: none;
 }
@@ -2065,8 +2065,8 @@ button {
   aspect-ratio: 120 / 108;
   transform: translate(-50%, -50%);
   background-color: var(--color-accent);
-  -webkit-mask: url("/assets/brand/naromount-symbol.svg") no-repeat center / contain;
-  mask: url("/assets/brand/naromount-symbol.svg") no-repeat center / contain;
+  -webkit-mask: url("/assets/brand/naromount-symbol.svg?v=20261213b") no-repeat center / contain;
+  mask: url("/assets/brand/naromount-symbol.svg?v=20261213b") no-repeat center / contain;
   opacity: 0.1;
   pointer-events: none;
 }
@@ -2284,7 +2284,7 @@ main > section:not(.hero-section):not(.service-hero):not(.final-cta-section)::be
   width: min(460px, 70vw);
   aspect-ratio: 120 / 108;
   transform: translateY(-50%) rotate(-4deg);
-  background: url("/assets/brand/naromount-symbol.svg") no-repeat center / contain;
+  background: url("/assets/brand/naromount-symbol.svg?v=20261213b") no-repeat center / contain;
   opacity: 0.04;
   pointer-events: none;
 }
