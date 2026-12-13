@@ -2297,3 +2297,44 @@ main > section:not(.hero-section):not(.service-hero):not(.final-cta-section):nth
 @media (min-width: 1280px) {
   .brand-logo { margin-right: 1.25rem; }
 }
+/* Cards (13/12/2026): every card that looks clickable now is. The whole
+   service/sector card follows its link; descriptive cards no longer react
+   to the mouse as if they were buttons. */
+.service-card,
+.sector-block {
+  position: relative;
+}
+.service-card:has(.service-card-link),
+.sector-block:has(.service-card-link) {
+  cursor: pointer;
+}
+.service-card .service-card-link::after,
+.sector-block .service-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.service-card .service-card-link,
+.service-card .service-card-link:hover,
+.sector-block .service-card-link,
+.sector-block .service-card-link:hover {
+  transform: none; /* a transform would shrink the clickable area to the link */
+}
+.service-card:hover .service-card-link,
+.sector-block:hover .service-card-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.service-card .service-card-link:focus-visible,
+.sector-block .service-card-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+.capability-card:hover {
+  border-color: var(--color-black);
+  box-shadow: none;
+}
+.why-card:not(.highlight):hover {
+  background-color: var(--color-white);
+}
