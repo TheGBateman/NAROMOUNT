@@ -2159,23 +2159,22 @@ button {
 }
 
 /* ==========================================================================
-   Page texture (13/12/2026): warm paper base with fine grain and a faint
-   assembly-plan grid across the whole page, the brand "N" as a watermark in
-   alternating sections, and a soft orange glow behind the hero photo.
+   Industrial dark theme (13/12/2026, chosen by the client):
+   heroes and "why" block in near-black with a fine grain, a faint white
+   assembly-plan grid and an orange glow; the rest of the page in light
+   grey with grain. Brand "N" watermark in alternating sections.
    ========================================================================== */
 :root {
-  --nm-paper: #f6f4f0;
-  --nm-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --nm-grid: linear-gradient(to right, rgba(11, 11, 11, 0.04) 1px, transparent 1px),
-             linear-gradient(to bottom, rgba(11, 11, 11, 0.04) 1px, transparent 1px);
+  --nm-ink: #121212;
+  --nm-light: #ecebe8;
+  --nm-grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --nm-grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 body {
-  background-color: var(--nm-paper);
-  background-image: var(--nm-grain), var(--nm-grid);
-  background-size: 240px 240px, 48px 48px, 48px 48px;
+  background-color: var(--nm-light);
+  background-image: var(--nm-grain-dark);
+  background-size: 240px 240px;
 }
-.hero-section,
-.service-hero,
 .sectors-section,
 .contact-section,
 .faq-section,
@@ -2183,21 +2182,92 @@ body {
   background-color: transparent;
 }
 .services-section,
-.why-section,
 .breadcrumbs,
 .service-content-section.bg-alt {
-  background-color: rgba(11, 11, 11, 0.03);
+  background-color: rgba(11, 11, 11, 0.035);
 }
-/* Heroes: own grain + glow, the animated grid on top replaces the static one */
+/* Dark blocks */
 .hero-section,
-.service-hero {
-  background-color: var(--nm-paper);
+.service-hero,
+.why-section {
+  background-color: var(--nm-ink);
   background-image:
-    var(--nm-grain),
-    radial-gradient(ellipse 55% 70% at 85% 40%, rgba(255, 90, 0, 0.12), transparent 70%);
-  background-size: 240px 240px, auto;
+    var(--nm-grain-light),
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    radial-gradient(ellipse 55% 70% at 85% 40%, rgba(255, 90, 0, 0.18), transparent 70%);
+  background-size: 240px 240px, 48px 48px, 48px 48px, auto;
+  color: var(--color-white);
+  border-bottom-color: #222;
 }
-/* Brand "N" watermark in content sections, alternating sides */
+.why-section {
+  background-image:
+    var(--nm-grain-light),
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    radial-gradient(ellipse 50% 60% at 100% 0%, rgba(255, 90, 0, 0.16), transparent 70%);
+}
+/* the animated grid becomes a moving white grid near the photo */
+.hero-section::after,
+.service-hero::after {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+}
+.hero-section::before,
+.service-hero::before,
+.why-section::before {
+  filter: invert(1);
+  opacity: 0.06;
+}
+.hero-title,
+.service-hero-title,
+.why-section .section-title {
+  color: var(--color-white);
+}
+.hero-subtitle,
+.service-hero-subtitle,
+.hero-meta-bar,
+.service-hero-meta,
+.hero-base-note,
+.why-section .section-label {
+  color: #c9c9c9;
+}
+.hero-base-note {
+  border-top-color: rgba(255, 255, 255, 0.25);
+}
+.hero-base-note span.dot {
+  background-color: var(--color-white);
+}
+.hero-badge-tag,
+.service-hero-badge {
+  background-color: var(--color-white);
+  color: var(--nm-ink);
+}
+.hero-section .btn-secondary,
+.service-hero .btn-secondary {
+  color: var(--color-white);
+  border-color: var(--color-white);
+}
+.hero-section .btn-secondary:hover,
+.service-hero .btn-secondary:hover {
+  background-color: var(--color-white);
+  color: var(--nm-ink);
+}
+.service-hero-specs {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+.service-spec-label {
+  color: #9a9a9a;
+}
+.service-spec-val {
+  color: var(--color-white);
+}
+.hero-media-wrapper,
+.service-hero-media {
+  border-color: #2a2a2a;
+}
+/* Brand "N" watermark in light content sections, alternating sides */
 main > section:not(.hero-section):not(.service-hero):not(.final-cta-section) {
   position: relative;
   overflow: hidden;
@@ -2215,7 +2285,7 @@ main > section:not(.hero-section):not(.service-hero):not(.final-cta-section)::be
   aspect-ratio: 180 / 165;
   transform: translateY(-50%) rotate(-4deg);
   background: url("/assets/brand/naromount-symbol.svg") no-repeat center / contain;
-  opacity: 0.035;
+  opacity: 0.04;
   pointer-events: none;
 }
 main > section:not(.hero-section):not(.service-hero):not(.final-cta-section):nth-of-type(even)::before {
