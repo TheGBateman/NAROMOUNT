@@ -2051,7 +2051,7 @@ button {
   right: -60px;
   bottom: -80px;
   width: min(620px, 80vw);
-  aspect-ratio: 180 / 165;
+  aspect-ratio: 120 / 108;
   background: url("/assets/brand/naromount-symbol.svg") no-repeat center / contain;
   opacity: 0.05;
   pointer-events: none;
@@ -2062,7 +2062,7 @@ button {
   left: 50%;
   top: 50%;
   width: min(700px, 110vw);
-  aspect-ratio: 180 / 165;
+  aspect-ratio: 120 / 108;
   transform: translate(-50%, -50%);
   background-color: var(--color-accent);
   -webkit-mask: url("/assets/brand/naromount-symbol.svg") no-repeat center / contain;
@@ -2282,7 +2282,7 @@ main > section:not(.hero-section):not(.service-hero):not(.final-cta-section)::be
   top: 50%;
   right: -90px;
   width: min(460px, 70vw);
-  aspect-ratio: 180 / 165;
+  aspect-ratio: 120 / 108;
   transform: translateY(-50%) rotate(-4deg);
   background: url("/assets/brand/naromount-symbol.svg") no-repeat center / contain;
   opacity: 0.04;
@@ -2292,4 +2292,8 @@ main > section:not(.hero-section):not(.service-hero):not(.final-cta-section):nth
   right: auto;
   left: -110px;
   transform: translateY(-50%) rotate(4deg);
+}
+/* Logo V2 (B): a little more air between the logo and the menu on wide screens */
+@media (min-width: 1280px) {
+  .brand-logo { margin-right: 1.25rem; }
 }
