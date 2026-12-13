@@ -3,6 +3,24 @@
  * Vanilla JavaScript: Bilingual Controller (ES / EN), Mobile Navigation Drawer, Real Mailto Request Handler
  */
 
+// --- Cloudflare Web Analytics (sin cookies) -------------------------------
+// Para activarla, pega aquí el "site token" que da Cloudflare al añadir
+// naromount.com en Web Analytics (Dashboard > Analytics & Logs > Web Analytics >
+// Add a site > Manage site > JS snippet: valor de "token").
+// Mientras esté vacío no se carga nada. Solo se activa en naromount.com,
+// nunca en pruebas locales. Search Console no se ve afectado.
+(function () {
+  'use strict';
+  var CF_WEB_ANALYTICS_TOKEN = '784c74d99c7f478488e0e258e6c65552'; // token público de Cloudflare Web Analytics
+  var host = window.location.hostname;
+  if (!CF_WEB_ANALYTICS_TOKEN || (host !== 'naromount.com' && host !== 'www.naromount.com')) return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_WEB_ANALYTICS_TOKEN }));
+  document.head.appendChild(s);
+})();
+
 (function () {
   'use strict';
 
