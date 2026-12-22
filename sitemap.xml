@@ -45,7 +45,15 @@
   </url>
   <url>
     <loc>https://naromount.com/es/montaje-ferias-exposiciones/</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://naromount.com/es/montaje-ferias-exposiciones/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://naromount.com/en/trade-show-stand-installation/"/>
+  </url>
+  <url>
+    <loc>https://naromount.com/en/trade-show-stand-installation/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://naromount.com/en/trade-show-stand-installation/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://naromount.com/es/montaje-ferias-exposiciones/"/>
   </url>
   <url>
     <loc>https://naromount.com/es/eventos-personal-montaje/</loc>
